@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Logística Medisinu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d2ff;
+            --secondary: #ff007a;
+            --success: #51e67c;
+            --bg: #0b0e14;
+            --card-bg: #1f2833;
+            --text: #ffffff;
+            --text-dim: #c5c6c7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slides-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            position: relative;
+            background: radial-gradient(circle at center, #1a222d 0%, #0b0e14 100%);
+        }
+
+        /* Slide Styles */
+        .title-slide h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .title-slide p {
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            font-weight: 300;
+        }
+
+        .slide-header {
+            position: absolute;
+            top: 3rem;
+            left: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slide-header h2 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .info-card ul {
+            list-style: none;
+        }
+
+        .info-card li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+
+        .info-card li i {
+            color: var(--secondary);
+            margin-top: 4px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.1) 0%, rgba(255, 0, 122, 0.1) 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 1rem 1rem 0;
+        }
+
+        /* Timeline Styles */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1000px;
+            position: relative;
+            margin-top: 4rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 200px;
+            text-align: center;
+        }
+
+        .dot {
+            width: 50px;
+            height: 50px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item.active .dot {
+            background: var(--primary);
+            color: var(--bg);
+            box-shadow: 0 0 20px var(--primary);
+        }
+
+        .timeline-item.critical .dot {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .timeline-item.critical.active .dot {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: 0 0 20px var(--secondary);
+        }
+
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .counter {
+            position: fixed;
+            bottom: 2.5rem;
+            left: 2rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-dim);
+        }
+
+        /* Pulsing Alert */
+        .pulse {
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0px rgba(255, 0, 122, 0.4); }
+            100% { box-shadow: 0 0 0 20px rgba(255, 0, 122, 0); }
+        }
+
+        .pres-logo {
+            height: 120px;
+            width: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.3));
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slides-container" id="slides">
+        
+        <!-- Slide 1: Welcome -->
+        <section class="slide title-slide">
+            <img src="medisinu.png" alt="Logo Medisinu" class="pres-logo">
+            <h1>MEDISINÚ</h1>
+            <p>Modelo de Simulación Logística y Cadena de Suministro</p>
+            <div style="margin-top: 3rem; color: var(--text-dim);">
+                <span>Presiona <i class="fas fa-arrow-right"></i> para comenzar</span>
+            </div>
+        </section>
+
+        <!-- Slide 2: El Desafío -->
+        <section class="slide">
+            <div class="slide-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>El Escenario Operativo</h2>
+            </div>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-hospital"></i> 19 Sedes Médicas</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Ubicadas en Córdoba y Sucre.</li>
+                        <li><i class="fas fa-check-circle"></i> Demanda constante de pacientes (2-6 por hora).</li>
+                        <li><i class="fas fa-check-circle"></i> Consumo crítico de 10 productos esenciales.</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-line"></i> El Problema Logístico</h3>
+                    <ul>
+                        <li><i class="fas fa-times-circle"></i> Riesgo de quiebre de stock por alta demanda.</li>
+                        <li><i class="fas fa-times-circle"></i> Riesgo de sobre-stock (capital inmovilizado).</li>
+                        <li><i class="fas fa-times-circle"></i> Desequilibrio en tiempos de reposición.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Estructura de Decisión -->
+        <section class="slide">
+            <div class="slide-header">
+                <i class="fas fa-sitemap"></i>
+                <h2>Jerarquía de Validación</h2>
+            </div>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-microchip"></i> 4 Nodos Validadores</h3>
+                    <p>Actúan como filtros regionales. Validan que el pedido de la sede sea coherente con su ritmo de pacientes antes de pasarlo a la central.</p>
+                    <div class="highlight-box">
+                        <strong>Rol:</strong> Auditoría y Consolidación Regional.
+                    </div>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-building"></i> Centro de Costos</h3>
+                    <p>Administración Central que aprueba el presupuesto consolidado y emite la orden de compra macro a los proveedores.</p>
+                    <div class="highlight-box" style="border-color: var(--primary);">
+                        <strong>Rol:</strong> Gestión Financiera y Compra Macro.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Tiempos del Proceso (LA CLAVE) -->
+        <section class="slide">
+            <div class="slide-header">
+                <i class="fas fa-clock"></i>
+                <h2>Ciclo de Reabastecimiento</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item active">
+                    <div class="dot">01</div>
+                    <p><strong>Día 1-17</strong><br>Operación normal y consumo de stock.</p>
+                </div>
+                <div class="timeline-item critical active pulse">
+                    <div class="dot"><i class="fas fa-bell"></i></div>
+                    <p><strong>Día 18</strong><br>DISPARO DE PEDIDO<br>(Corte mensual)</p>
+                </div>
+                <div class="timeline-item active">
+                    <div class="dot">03</div>
+                    <p><strong>3 Días</strong><br>TIEMPO DE ESPERA<br>(Lead Time)</p>
+                </div>
+                <div class="timeline-item active">
+                    <div class="dot"><i class="fas fa-truck"></i></div>
+                    <p><strong>Día 20</strong><br>RECEPCIÓN<br>Y RESTOCK</p>
+                </div>
+            </div>
+
+            <div class="content-grid" style="margin-top: 4rem;">
+                <div class="info-card">
+                    <h3 style="color: var(--secondary);"><i class="fas fa-history"></i> ¿Cada cuánto se pide?</h3>
+                    <p>Los pedidos se generan **una vez al mes**, específicamente el **Día 18**. </p>
+                    <p style="margin-top:0.5rem; font-size:0.9rem;">Esto permite consolidar la demanda de las 19 sedes en un solo gran pedido para optimizar costos.</p>
+                </div>
+                <div class="info-card">
+                    <h3 style="color: var(--success);"><i class="fas fa-hourglass-half"></i> ¿Cuánto demoran?</h3>
+                    <p>El proveedor tiene un **Lead Time de 3 días**. </p>
+                    <p style="margin-top:0.5rem; font-size:0.9rem;">El pedido sale el día 18 y llega el día 20 (contando las horas de tránsito y validación).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: KPIs y Medición -->
+        <section class="slide">
+            <div class="slide-header">
+                <i class="fas fa-chart-pie"></i>
+                <h2>Indicadores de Éxito</h2>
+            </div>
+            <div class="content-grid">
+                <div class="info-card">
+                    <h3><i class="fas fa-user-check"></i> Nivel de Servicio</h3>
+                    <p>% de veces que pudimos atender al paciente sin que faltara ningún insumo.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-box-open"></i> Quiebre de Stock</h3>
+                    <p>Conteo de productos que llegaron a 0. Es la métrica de riesgo más importante.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-warehouse"></i> Sobre-stock</h3>
+                    <p>Dinero "dormido". Insumos que exceden la necesidad mensual y ocupan espacio.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-sync"></i> Rotación</h3>
+                    <p>Velocidad con la que los productos salen de la bodega hacia el paciente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Conclusión -->
+        <section class="slide">
+            <i class="fas fa-check-double fa-4x" style="color: var(--success); margin-bottom: 2rem;"></i>
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">Resumen Final</h2>
+            <div class="info-card" style="max-width: 800px; text-align: center;">
+                <p style="font-size: 1.3rem; line-height: 1.6;">
+                    "El éxito de Medisinu no solo está en la atención médica, sino en la **precisión de su cadena de suministro**. El control desde la Sede, validado por Nodos y gestionado por el Centro de Costos, garantiza que nunca falte lo esencial."
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- UI Elements -->
+    <div class="progress-bar" id="progress"></div>
+    <div class="counter"><span id="current-idx">1</span> / 6</div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        const slides = document.getElementById('slides');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const progress = document.getElementById('progress');
+        const currentIdxTxt = document.getElementById('current-idx');
+        
+        let currentSlide = 0;
+        const totalSlides = 6;
+
+        function updateSlide() {
+            slides.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            progress.style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+            currentIdxTxt.innerText = currentSlide + 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            }
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>

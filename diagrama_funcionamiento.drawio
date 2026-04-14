@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2024-03-17T15:50:00.000Z" agent="Antigravity-AI" etag="MEDISINU-ENTERPRISE-02" version="21.1.2">
+  <diagram id="MedisinuEnterprise" name="Estructura Operativa Medisinu">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- SWIMLANES / SECTIONS -->
+        <mxCell id="sec1" value="PROVEEDORES EXTERNOS" style="swimlane;whiteSpace=wrap;html=1;startSize=23;fillColor=#1F2833;strokeColor=#ffffff;fontColor=#00d2ff;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="880" width="760" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="var_prov" value="VARIABLES:&lt;br&gt;- Lead Time: 3 días&lt;br&gt;- Capacidad: Ilimitada&lt;br&gt;- Portafolio: 10 SKUs" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#c5c6c7;fontSize=11;" vertex="1" parent="sec1">
+          <mxGeometry x="20" y="60" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="box_prov" value="PROVEEDORES EXTERNOS&lt;br&gt;(Despacho Macro)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#00d2ff;strokeWidth=2;fontColor=#ffffff;fontStyle=1" vertex="1" parent="sec1">
+          <mxGeometry x="280" y="50" width="200" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec2" value="ADMINISTRACIÓN CENTRAL / CENTRO DE COSTOS" style="swimlane;whiteSpace=wrap;html=1;startSize=23;fillColor=#1F2833;strokeColor=#ffffff;fontColor=#00d2ff;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="760" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="var_central" value="VARIABLES:&lt;br&gt;- Budget: Consolidado&lt;br&gt;- Regla: Validación de Costos&lt;br&gt;- Periodicidad: Mensual (Día 18)" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#c5c6c7;fontSize=11;" vertex="1" parent="sec2">
+          <mxGeometry x="20" y="60" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="box_central" value="CENTRO DE GESTIÓN&lt;br&gt;Y COMPRAS MACRO" style="rhombus;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#ffffff;strokeWidth=2;fontColor=#ffffff;fontStyle=1" vertex="1" parent="sec2">
+          <mxGeometry x="300" y="40" width="160" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec3" value="NODOS VALIDADORES REGIONALES" style="swimlane;whiteSpace=wrap;html=1;startSize=23;fillColor=#1F2833;strokeColor=#ffffff;fontColor=#00d2ff;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="760" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="var_nodos" value="VARIABLES:&lt;br&gt;- # Nodos: 4&lt;br&gt;- Capacidad de Filtro: Alta&lt;br&gt;- Validación: Stock vs Demanda" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#c5c6c7;fontSize=11;" vertex="1" parent="sec3">
+          <mxGeometry x="20" y="80" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="NODO 1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#ffffff;fontColor=#ffffff;" vertex="1" parent="sec3">
+          <mxGeometry x="220" y="80" width="80" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="NODO 2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#ffffff;fontColor=#ffffff;" vertex="1" parent="sec3">
+          <mxGeometry x="320" y="80" width="80" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="NODO 3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#ffffff;fontColor=#ffffff;" vertex="1" parent="sec3">
+          <mxGeometry x="420" y="80" width="80" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="NODO 4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#ffffff;fontColor=#ffffff;" vertex="1" parent="sec3">
+          <mxGeometry x="520" y="80" width="80" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec4" value="FRONT-END OPERATIVO: 19 SEDES (Córdoba y Sucre)" style="swimlane;whiteSpace=wrap;html=1;startSize=23;fillColor=#1F2833;strokeColor=#ffffff;fontColor=#00d2ff;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="760" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="var_sedes" value="VARIABLES:&lt;br&gt;- Stock_Sede[i]: [0..100]&lt;br&gt;- # Pacientes: 2-6/hr&lt;br&gt;- # Insumos: 10 SKUs&lt;br&gt;- Alerta Local: &lt; 30u" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontColor=#c5c6c7;fontSize=11;" vertex="1" parent="sec4">
+          <mxGeometry x="20" y="100" width="160" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sedes_grid" value="19 Cedes Médicas&lt;br&gt;(Operación Diaria)" style="shape=module;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;fillColor=#2c2f48;strokeColor=#51e67c;strokeWidth=2;fontColor=#ffffff;fontStyle=1" vertex="1" parent="sec4">
+          <mxGeometry x="280" y="90" width="200" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- FLOW ARROWS: DEMAND (UP) -->
+        <mxCell id="arr1" value="PEDIDO CONSOLIDADO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=3;fontColor=#ff007a;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sedes_grid" target="sec3">
+          <mxGeometry x="-0.2727" y="30" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- NEW INDIVIDUAL NODE CONNECTIONS TO CENTRAL -->
+        <mxCell id="cn1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="box_central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="box_central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="box_central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cn4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="box_central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="arr3" value="COMPRA MACRO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ff007a;strokeWidth=3;fontColor=#ff007a;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" edge="1" parent="1" source="box_central" target="box_prov">
+          <mxGeometry x="-0.4" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- FLOW ARROWS: PRODUCT (DOWN) -->
+        <mxCell id="ret1" value="SUMINISTRO" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#51e67c;strokeWidth=4;fontColor=#51e67c;fontStyle=1;curved=1;" edge="1" parent="1" source="box_prov" target="box_central">
+          <mxGeometry x="0.5" y="-50" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="920" />
+              <mxPoint x="650" y="740" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ret2" value="LOGÍSTICA DISTRIBUCIÓN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#51e67c;strokeWidth=4;fontColor=#51e67c;fontStyle=1;curved=1;" edge="1" parent="1" source="box_central" target="sec3">
+          <mxGeometry x="0.5" y="-60" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="680" y="740" />
+              <mxPoint x="680" y="480" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ret3" value="REABASTECIMIENTO FINAL" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#51e67c;strokeWidth=4;fontColor=#51e67c;fontStyle=1;curved=1;" edge="1" parent="1" source="sec3" target="sedes_grid">
+          <mxGeometry x="0.5" y="-60" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="480" />
+              <mxPoint x="710" y="130" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- TITLE AND HEADER -->
+        <mxCell id="title" value="MODELO OPERATIVO Y LOGÍSTICO: MEDISINÚ" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=0;whiteSpace=wrap;html=1;fontSize=24;fontStyle=1;fontColor=#00d2ff;" vertex="1" parent="1">
+          <mxGeometry x="163.5" y="0" width="500" height="40" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
