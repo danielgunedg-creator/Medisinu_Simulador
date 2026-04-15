@@ -36,7 +36,7 @@
             </li>
             <!-- NODOS -->
             <li class="nav-item" id="nav-nodos">
-                <button class="nav-btn" onclick="openPanel('nodos')">
+                <button class="nav-btn" onclick="openPanel('nodos')" data-tooltip="Configurar nodos y ver pedidos">
                     <i class="fas fa-microchip"></i>
                     <span class="nav-label">Nodos Validadores</span>
                     <i class="fas fa-chevron-right nav-arrow"></i>
@@ -44,7 +44,7 @@
             </li>
             <!-- CENTRO COSTOS -->
             <li class="nav-item" id="nav-centro">
-                <button class="nav-btn" onclick="openPanel('centro')">
+                <button class="nav-btn" onclick="openPanel('centro')" data-tooltip="Ver pedidos globales y configurar el Centro de Costos">
                     <i class="fas fa-hotel"></i>
                     <span class="nav-label">Centro de Costos</span>
                     <i class="fas fa-chevron-right nav-arrow"></i>
@@ -52,7 +52,7 @@
             </li>
             <!-- PROVEEDORES -->
             <li class="nav-item" id="nav-proveedores">
-                <button class="nav-btn" onclick="openPanel('proveedores')">
+                <button class="nav-btn" onclick="openPanel('proveedores')" data-tooltip="Configurar días de entrega del proveedor">
                     <i class="fas fa-truck-moving"></i>
                     <span class="nav-label">Proveedores</span>
                     <i class="fas fa-chevron-right nav-arrow"></i>
@@ -61,19 +61,19 @@
 
             <li class="nav-section-label">Simulación</li>
             <li class="nav-item">
-                <button class="nav-btn" id="nav-btn-simulate" onclick="document.getElementById('btn-simulate').click()">
+                <button class="nav-btn" id="nav-btn-simulate" onclick="document.getElementById('btn-simulate').click()" data-tooltip="Iniciar o pausar la simulación">
                     <i class="fas fa-play"></i>
                     <span class="nav-label">Iniciar / Pausar</span>
                 </button>
             </li>
             <li class="nav-item">
-                <button class="nav-btn" onclick="document.getElementById('btn-burst').click()">
+                <button class="nav-btn" onclick="document.getElementById('btn-burst').click()" data-tooltip="Añade 15 pacientes a todas las sedes">
                     <i class="fas fa-users"></i>
                     <span class="nav-label">Pico Emergencia</span>
                 </button>
             </li>
             <li class="nav-item">
-                <button class="nav-btn" onclick="showKPIReport()">
+                <button class="nav-btn" onclick="showKPIReport()" data-tooltip="Ver gráficas de KPIs y estadísticas">
                     <i class="fas fa-chart-line"></i>
                     <span class="nav-label">Ver Estadísticas</span>
                 </button>
@@ -114,9 +114,9 @@
                     <input type="range" id="speed-slider" min="1" max="25" value="1">
                 </div>
                 <div style="display: flex; gap: 0.8rem;">
-                    <button id="btn-burst" class="btn-secondary"><i class="fas fa-users"></i> Pico de Emergencia</button>
-                    <button id="btn-kpi" class="btn-secondary"><i class="fas fa-chart-line"></i> Ver Estadísticas</button>
-                    <button id="btn-simulate" class="btn-primary"><i class="fas fa-play"></i> Iniciar Operación</button>
+                    <button id="btn-burst" class="btn-secondary" data-tooltip="Simula un pico de emergencia: añade 15 pacientes a todas las sedes"><i class="fas fa-users"></i> Pico de Emergencia</button>
+                    <button id="btn-kpi" class="btn-secondary" data-tooltip="Abre el panel de KPIs y estadísticas del sistema (también tecla G)"><i class="fas fa-chart-line"></i> Ver Estadísticas</button>
+                    <button id="btn-simulate" class="btn-primary" data-tooltip="Inicia la operación de 6 meses o pausa la simulación"><i class="fas fa-play"></i> Iniciar Operación</button>
                 </div>
                 <div class="legend">
                     <span class="legend-item"><div class="circle info-color"></div> Flujo de Información</span>

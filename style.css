@@ -654,3 +654,188 @@ button { padding: 0.7rem 1.4rem; border: none; border-radius: 8px; font-weight: 
     width: auto;
     object-fit: contain;
 }
+
+/* ===================== TOOLTIPS ===================== */
+[data-tooltip] { position: relative; }
+[data-tooltip]:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e266d;
+    color: #fff;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    z-index: 10000;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    pointer-events: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+    letter-spacing: 0.15px;
+}
+[data-tooltip]:hover::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #1e266d;
+    z-index: 10000;
+    pointer-events: none;
+}
+/* Sidebar nav tooltips — flip to right */
+.sidebar .nav-btn[data-tooltip]:hover::after {
+    left: calc(100% + 12px);
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.sidebar .nav-btn[data-tooltip]:hover::before {
+    left: calc(100% + 2px);
+    bottom: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top-color: transparent;
+    border-right-color: #1e266d;
+}
+
+/* ===================== SEDE IDENTITY ===================== */
+.sede-title-block { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.sede-loc-badge {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid rgba(0,86,179,0.15);
+    border-radius: 4px;
+    font-size: 0.6rem;
+    font-weight: 800;
+    padding: 1px 5px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+.sede-address {
+    font-size: 0.65rem;
+    color: #66788a;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sede-address i { color: var(--alert); font-size: 0.6rem; flex-shrink: 0; }
+
+/* ===================== MANUAL PACIENTES POPUP ===================== */
+.manual-pac-popup {
+    position: absolute;
+    background: #fff;
+    border: 2px solid var(--primary-light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    z-index: 9999;
+    min-width: 230px;
+    animation: popupIn 0.15s ease;
+}
+@keyframes popupIn {
+    from { opacity:0; transform: translateY(-6px); }
+    to   { opacity:1; transform: translateY(0); }
+}
+.manual-pac-title {
+    font-weight: 800;
+    font-size: 0.82rem;
+    color: var(--text-header);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.manual-pac-title i { color: var(--primary); }
+.manual-pac-name { font-size: 0.72rem; color: #66788a; margin-bottom: 10px; }
+.manual-pac-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* ===================== ORDERS ACCORDION ===================== */
+.orders-accordion { display: flex; flex-direction: column; gap: 6px; }
+.order-accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+.order-accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fbff;
+    border: none;
+    cursor: pointer;
+    border-radius: 0;
+    text-align: left;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+}
+.order-accordion-header:hover { background: var(--primary-light); }
+.order-accordion-body {
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--primary-light);
+    background: #fff;
+}
+.order-acc-meta {
+    font-size: 0.72rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.order-prod-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+    margin-bottom: 10px;
+}
+.order-prod-list::-webkit-scrollbar { width: 4px; }
+.order-prod-list::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+.order-prod-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74rem;
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 9px;
+}
+.order-prod-name {
+    color: var(--text-main);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 65%;
+}
+.order-history-title {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--text-header);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+    padding-top: 6px;
+    border-top: 1px solid var(--primary-light);
+}
